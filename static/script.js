@@ -2,6 +2,67 @@
 
 let selectedType = null;
 let sessionId = null;
+let pendingNextQuestion = null; // Store next question data for manual navigation
+
+// Go to Home - Reset and show interview type selection
+function goHome() {
+    if (sessionId && !confirm('Are you sure you want to leave? Your progress will be lost.')) {
+        return;
+    }
+
+    sessionId = null;
+    selectedType = null;
+    pendingNextQuestion = null;
+
+    // Hide all sections except setup
+    document.getElementById('interview-session').classList.add('hidden');
+    document.getElementById('results-section').classList.add('hidden');
+    document.getElementById('interview-setup').classList.remove('hidden');
+
+    // Reset type buttons
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+
+    document.getElementById('start-btn').disabled = true;
+
+    // Reset other UI elements
+    document.getElementById('transcription-box').classList.add('hidden');
+    document.getElementById('evaluation-box').classList.add('hidden');
+    document.getElementById('improved-answer-box').classList.add('hidden');
+    document.getElementById('navigation-controls').classList.add('hidden');
+    document.getElementById('text-response').value = '';
+
+    // Stop any playing audio
+    const audio = document.getElementById('question-audio');
+    audio.pause();
+    audio.currentTime = 0;
+    document.getElementById('sound-waves').classList.remove('active');
+}
+
+// Proceed to next question (manual navigation)
+function proceedToNextQuestion() {
+    if (pendingNextQuestion) {
+        if (pendingNextQuestion.isLast) {
+            showResults(pendingNextQuestion.data);
+        } else {
+            updateQuestion(pendingNextQuestion);
+        }
+        document.getElementById('navigation-controls').classList.add('hidden');
+        document.getElementById('improved-answer-box').classList.add('hidden');
+
+        // Reset next question button text just in case
+        document.getElementById('next-question-btn').innerHTML = `
+            Next Question
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+            </svg>
+        `;
+
+        pendingNextQuestion = null;
+    }
+}
 
 // Submit text response
 async function submitTextResponse() {
@@ -46,20 +107,28 @@ async function submitTextResponse() {
             }
 
             if (data.completed) {
-                // Show results after a delay
-                setTimeout(() => {
-                    showResults(data);
-                }, 3000);
-            } else {
-                // Play feedback and next question
+                // Play completion audio
                 playAudio(data.audio_url);
 
-                // Update question after a delay
-                setTimeout(() => {
-                    updateQuestion(data);
-                    // Hide improved answer for next question
-                    document.getElementById('improved-answer-box').classList.add('hidden');
-                }, 5000);
+                // Show navigation to results
+                document.getElementById('navigation-controls').classList.remove('hidden');
+                document.getElementById('next-question-btn').innerHTML = `
+                    Finish Interview
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                `;
+
+                pendingNextQuestion = { isLast: true, data: data };
+            } else {
+                // Play feedback and prepare next question
+                playAudio(data.audio_url);
+
+                // Store next question data for manual navigation
+                pendingNextQuestion = data;
+
+                // Show navigation controls
+                document.getElementById('navigation-controls').classList.remove('hidden');
             }
         } else {
             alert('Error submitting response: ' + data.error);

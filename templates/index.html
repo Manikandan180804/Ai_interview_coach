@@ -19,6 +19,15 @@
 
     <div class="container">
         <header class="header">
+            <nav class="nav-bar">
+                <button class="nav-btn home-btn" onclick="goHome()" title="Go to Home">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span>Home</span>
+                </button>
+            </nav>
             <div class="logo">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
                     <circle cx="20" cy="20" r="18" stroke="url(#gradient)" stroke-width="2" />
@@ -124,6 +133,24 @@
                     <h5>✨ What Makes It Better:</h5>
                     <ul id="improvement-tips-list"></ul>
                 </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="navigation-controls hidden" id="navigation-controls">
+                <button class="secondary-btn" onclick="goHome()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    Back to Home
+                </button>
+                <button class="primary-btn next-question-btn" id="next-question-btn" onclick="proceedToNextQuestion()">
+                    Next Question
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
             </div>
         </section>
 
