@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Coach - Practice with Confidence</title>
+    <meta name="description"
+        content="Practice your interview skills with AI-powered coaching using voice interaction and real-time feedback">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="url(#gradient)" stroke-width="2" />
+                    <path d="M20 12 C20 12, 16 18, 20 20 C24 18, 20 12, 20 12 Z" fill="url(#gradient)" />
+                    <circle cx="20" cy="25" r="3" fill="url(#gradient)" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Interview Coach</h1>
+            </div>
+            <p class="tagline">Master your interviews with AI-powered practice</p>
+        </header>
+
+        <!-- Interview Type Selection -->
+        <section id="interview-setup" class="card">
+            <h2>Choose Your Interview Type</h2>
+            <div class="interview-types">
+                <button class="type-btn" data-type="general" onclick="selectType('general')">
+                    <div class="icon">👤</div>
+                    <h3>General</h3>
+                    <p>Common interview questions</p>
+                </button>
+                <button class="type-btn" data-type="technical" onclick="selectType('technical')">
+                    <div class="icon">💻</div>
+                    <h3>Technical</h3>
+                    <p>Tech skills & experience</p>
+                </button>
+                <button class="type-btn" data-type="behavioral" onclick="selectType('behavioral')">
+                    <div class="icon">🧠</div>
+                    <h3>Behavioral</h3>
+                    <p>Situational scenarios</p>
+                </button>
+            </div>
+            <button id="start-btn" class="primary-btn" onclick="startInterview()" disabled>
+                Start Interview
+            </button>
+        </section>
+
+        <!-- Interview Session -->
+        <section id="interview-session" class="card hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question-counter" id="question-counter">Question 1 of 5</div>
+
+            <div class="question-display">
+                <div class="ai-avatar">
+                    <div class="avatar-icon">🎯</div>
+                    <div class="sound-waves" id="sound-waves">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="question-text" id="question-text">
+                    Loading question...
+                </div>
+            </div>
+
+
+            <div class="text-input-controls">
+                <textarea id="text-response" placeholder="Type your answer here..." rows="6"></textarea>
+                <button class="primary-btn" onclick="submitTextResponse()">Submit Answer</button>
+            </div>
+
+            <div class="transcription-box hidden" id="transcription-box">
+                <h4>Your Response:</h4>
+                <p id="transcription-text"></p>
+            </div>
+
+            <div class="evaluation-box hidden" id="evaluation-box">
+                <h4>Feedback</h4>
+                <div class="score-display">
+                    <div class="score-circle" id="score-circle">
+                        <span id="score-value">0</span>
+                        <span class="score-max">/10</span>
+                    </div>
+                    <div class="score-details">
+                        <div class="strengths">
+                            <h5>💪 Strengths</h5>
+                            <ul id="strengths-list"></ul>
+                        </div>
+                        <div class="improvements">
+                            <h5>📈 Room for Improvement</h5>
+                            <ul id="improvements-list"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="suggestions">
+                    <h5>💡 Suggestions</h5>
+                    <p id="suggestions-text"></p>
+                </div>
+            </div>
+
+            <div class="improved-answer-box hidden" id="improved-answer-box">
+                <h4>💡 AI-Suggested Improved Answer</h4>
+                <p class="improved-answer-text" id="improved-answer-text"></p>
+                <div class="improvement-tips">
+                    <h5>✨ What Makes It Better:</h5>
+                    <ul id="improvement-tips-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results-section" class="card hidden">
+            <h2>🎉 Interview Complete!</h2>
+            <div class="overall-score">
+                <div class="big-score-circle">
+                    <span id="overall-score">0</span>
+                    <span class="score-max">/10</span>
+                </div>
+                <p class="score-label">Overall Performance</p>
+            </div>
+
+            <div class="results-summary" id="results-summary"></div>
+
+            <button class="primary-btn" onclick="resetInterview()">
+                Start New Interview
+            </button>
+        </section>
+    </div>
+
+    <audio id="question-audio" hidden></audio>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
